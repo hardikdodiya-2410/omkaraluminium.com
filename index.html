@@ -326,7 +326,7 @@ const P=[
 {t:'door',n:'Premium Aluminium Glass Door',d:'Glass panels in a premium aluminium frame.',f:['Glass panels','Strong construction','Easy maintenance','Long-lasting design']},
 {t:'sheetdoor',n:'Premium Aluminium Sheet Door',d:'Solid, non-glass aluminium door with a decorative sheet finish.',f:['5 decorative sheet designs','Scratch resistant','Easy to clean','Privacy and strength']},
 {t:'slim',n:'Slim Window',d:'Slim-profile sliding window with clean, minimal lines.',f:['Slim sliding frame','Smooth glide','Modern look','Easy maintenance']},
-{t:'z2',n:'Z 2 in 1 Window',d:'Sliding window with a protective grill built into one unit.',f:['Window and grill in one','Improved security','Ventilation','Low maintenance']},
+{t:'z2',n:'Z 2 in 1 Window',d:'Window with a protective grill built into one unit. Opens like a door.',f:['Window and grill in one','Improved security','Ventilation','Low maintenance']},
 {t:'w1960',n:'19 × 60 Window',d:'Sturdy sliding window in the 19 × 60 aluminium section.',f:['19 × 60 section','Strong construction','Smooth sliding','Long-lasting design']},
 {t:'zwin',n:'Z Window',d:'Four-panel window with opening side panels and fixed centre glass.',f:['Opening side panels','Wide glass area','Ventilation','Durable construction']},
 {t:'d2',n:'Domal 2 in 1 Window',d:'Domal sliding window with horizontal grill bars built in.',f:['Window and grill in one','Protective grill bars','Ventilation','Low maintenance']},
@@ -363,7 +363,7 @@ th.onclick=()=>{const n=dark()?'light':'dark';root.dataset.theme=n;try{localStor
 // 3D
 function build(type,mat,glass,sheet){
  const C={casement:{W:2.3,H:1.5,k:'cas'},sliding:{W:2.3,H:1.5,k:'sli'},grill:{W:2.3,H:1.5,k:'sli',gr:5},door:{W:1.5,H:2.7,k:'cas'},
-  sheetdoor:{W:1.5,H:2.7,k:'sheet'},slim:{W:2.3,H:1.5,k:'sli',T:.07,f:.05},z2:{W:2.3,H:1.5,k:'sli',gr:6,T:.1},w1960:{W:2.3,H:1.5,k:'sli',T:.16,f:.1},
+  sheetdoor:{W:1.5,H:2.7,k:'sheet'},slim:{W:2.3,H:1.5,k:'sli',T:.07,f:.05},z2:{W:2.3,H:1.5,k:'cas',lg:6,T:.1},w1960:{W:2.3,H:1.5,k:'sli',T:.16,f:.1},
   zwin:{W:2.8,H:1.5,k:'quad'},dom:{W:2.5,H:1.5,k:'tri',T:.12},d2:{W:2.5,H:1.5,k:'tri',gr:8,T:.12}}[type]||{W:2.3,H:1.5,k:'cas'};
  const g=new THREE.Group(),pan=[],door=type==='door',W=C.W,H=C.H,T=C.T||.12,D=.16;
  const box=(w,h,d,x,y,z,m,p,sh=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||mat);o.position.set(x,y,z);o.castShadow=sh;(p||g).add(o);return o};
@@ -372,12 +372,14 @@ function build(type,mat,glass,sheet){
  const panel=(p,cx,z,w,fill)=>{box(w,f,pd,cx,ih/2-f/2,z,0,p);box(w,f,pd,cx,-ih/2+f/2,z,0,p);box(f,ih,pd,cx-w/2+f/2,0,z,0,p);box(f,ih,pd,cx+w/2-f/2,0,z,0,p);box(w-2*f,ih-2*f,fill?.04:.012,cx,0,z,fill||glass,p,!!fill)};
  const k=C.k;
  if(k==='cas'){const pw=iw/2;for(let i=0;i<2;i++){const cx=-iw/2+pw*(i+.5),p=new THREE.Group();g.add(p);
-   const hx=i?iw/2:-iw/2;p.position.x=hx;panel(p,cx-hx,0,pw);pan.push({p,dir:i?1:-1,a:door?1.35:1.15});
+   const hx=i?iw/2:-iw/2;p.position.x=hx;panel(p,cx-hx,0,pw);pan.push({p,dir:i?1:-1,a:(door||C.lg)?1.35:1.15});
+   if(C.lg){for(let q=1;q<=C.lg;q++)box(pw-2*f,.035,.035,cx-hx,-ih/2+ih*q/(C.lg+1),.05,0,p)}
+   if(C.lg)box(.035,.3,.035,cx-hx+(i?-1:1)*(pw/2-.09),0,.07,0,p);
    if(door)box(.035,.5,.035,cx-hx+(i?-1:1)*(pw/2-.09),-.1,.06,0,p)}}
  else if(k==='sli'){const pw=iw/2;for(let i=0;i<2;i++){const cx=-iw/2+pw*(i+.5),p=new THREE.Group();g.add(p);
    p.position.z=i?-.045:.045;panel(p,cx,0,pw+.02);pan.push({p,sx:i?0:pw*.92,x0:0})}}
  else if(k==='quad'){const pw=iw/4;for(let i=0;i<4;i++){const cx=-iw/2+pw*(i+.5),p=new THREE.Group();g.add(p);
-   if(i===0||i===3){const hx=i?iw/2:-iw/2;p.position.x=hx;panel(p,cx-hx,0,pw);pan.push({p,dir:i?1:-1,a:1.15});box(.03,.34,.03,cx-hx+(i?-1:1)*(pw/2-.08),0,.06,0,p)}
+   if(i===0||i===3){const hx=i?iw/2:-iw/2;p.position.x=hx;panel(p,cx-hx,0,pw);pan.push({p,dir:i?1:-1,a:1.4});box(.03,.34,.03,cx-hx+(i?-1:1)*(pw/2-.08),0,.06,0,p)}
    else panel(p,cx,0,pw)}}
  else if(k==='tri'){const ws=iw*.22,wc=iw*.56;
    [-1,1].forEach(sd=>{const p=new THREE.Group();g.add(p);p.position.z=-.045;panel(p,sd*(iw/2-ws/2),0,ws+.01)});
