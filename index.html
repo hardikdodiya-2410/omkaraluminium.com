@@ -213,6 +213,7 @@ label.chip{display:inline-flex;align-items:center;justify-content:center}
 
 /* ===== Quotation maker (added) ===== */
 #quotation .qlogin{max-width:380px}
+#quotation .qlangl{max-width:220px;margin-bottom:18px}
 #quotation[hidden]{display:none}
 #quotation .qnote{margin:14px 0 26px;max-width:640px;opacity:.8}
 #quotation .qtabs{display:flex;gap:8px;margin-bottom:20px}
@@ -230,11 +231,11 @@ label.chip{display:inline-flex;align-items:center;justify-content:center}
 #quotation .qs{padding:6px 12px;font-size:13px}
 #quotation .qhint{font-size:13px;opacity:.7;margin:8px 0 0}
 #quotation .qwrap{overflow-x:auto;padding-bottom:8px}
-#quotation .paper{width:794px;min-height:1000px;background:#fff;color:#111;margin:0 auto;padding:36px 40px;font:12px/1.35 Arial,Helvetica,sans-serif;border:1px solid #ccc}
+#quotation .paper{width:794px;min-height:1000px;background:#fff;color:#111;margin:0 auto;padding:36px 40px;font:12px/1.45 "Noto Sans Gujarati","Shruti","Nirmala UI",Arial,Helvetica,sans-serif;border:1px solid #ccc}
 #quotation .paper *{color:#111}
 #quotation .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 #quotation .paper img{max-height:70px;max-width:240px;display:block}
-#quotation .paper h3{text-align:center;font:700 20px Arial,sans-serif;margin:14px 0 8px;letter-spacing:0}
+#quotation .paper h3{text-align:center;font:700 20px "Noto Sans Gujarati","Shruti","Nirmala UI",Arial,sans-serif;margin:14px 0 8px;letter-spacing:0}
 #quotation .paper table{width:100%;min-width:0;border-collapse:collapse}
 #quotation .paper td,#quotation .paper th{border:1px solid #333;padding:4px 6px;text-align:center;font-size:12px;vertical-align:middle}
 #quotation .paper td.l{text-align:left}
@@ -347,45 +348,45 @@ tick()})();
 <div id="q_lm" role="status" class="qhint"></div></form></div>
 <div id="q_app" hidden></div>
 </div></section>
-<template id="q_tpl">
-<div class="qhead"><h2>Quotation maker</h2>
-<p class="qnote">For the Omkar team. Enter the customer and window sizes, check the preview, then print or save it as a PDF.</p>
-<div class="qtabs"><button type="button" class="btn" id="q_t1">Edit</button><button type="button" class="btn o" id="q_t2">Preview</button><button type="button" class="btn o" id="q_out">Log out</button></div></div>
+<template id="q_tpl"><div class="qhead"><h2 data-t="title"></h2>
+<p class="qnote" data-t="note"></p>
+<div class="qtabs"><button type="button" class="btn" id="q_t1" data-t="edit"></button><button type="button" class="btn o" id="q_t2" data-t="preview"></button><button type="button" class="btn o" id="q_out" data-t="logout"></button></div>
+<label class="qlangl"><span data-t="lang"></span><select id="q_lang"><option value="en">English</option><option value="gu">ગુજરાતી</option></select></label></div>
 
 <div class="qed" id="q_ed">
-<div class="qcard"><h3>Customer</h3><div class="qg">
-<label>Customer name<input id="q_cn" value="Sample Customer"></label>
-<label>Site / location<input id="q_cl" value="Bhavnagar"></label>
-<label>Quotation no.<input id="q_qn" value="OA-001"></label>
-<label>Date<input id="q_qd" type="date"></label></div></div>
+<div class="qcard"><h3 data-t="cust"></h3><div class="qg">
+<label><span data-t="cn"></span><input id="q_cn" value="Sample Customer"></label>
+<label><span data-t="cl"></span><input id="q_cl" value="Bhavnagar"></label>
+<label><span data-t="qn"></span><input id="q_qn" value="OA-001"></label>
+<label><span data-t="qd"></span><input id="q_qd" type="date"></label></div></div>
 
-<div class="qcard"><h3>Company details on the PDF</h3><div class="qg">
-<label class="qfull">Address<input id="q_ca" value="Bhavnagar, Gujarat"></label>
-<label>WhatsApp / phone<input id="q_cp" value="+91 94277 51630"></label>
-<label>Website<input id="q_cw" value="omkaraluminiumcom.vercel.app"></label></div>
-<p class="qhint">The Omkar logo from this website is used automatically.</p></div>
+<div class="qcard"><h3 data-t="comp"></h3><div class="qg">
+<label class="qfull"><span data-t="ca"></span><input id="q_ca" value="Bhavnagar, Gujarat"></label>
+<label><span data-t="cp"></span><input id="q_cp" value="+91 94277 51630"></label>
+<label><span data-t="cw"></span><input id="q_cw" value="omkaraluminiumcom.vercel.app"></label></div>
+<p class="qhint" data-t="logohint"></p></div>
 
-<div class="qcard"><h3>Rates and rules</h3><div class="qg3">
-<label>Net rate ₹/sq ft<input id="q_nr" type="number" inputmode="decimal" value="0"></label>
-<label>Transport ₹<input id="q_tr" type="number" inputmode="decimal" value="0"></label>
-<label>Min sq ft per item<input id="q_mn" type="number" inputmode="decimal" value="10"></label></div>
+<div class="qcard"><h3 data-t="rates"></h3><div class="qg3">
+<label><span data-t="nr"></span><input id="q_nr" type="number" inputmode="decimal" value="0"></label>
+<label><span data-t="tr"></span><input id="q_tr" type="number" inputmode="decimal" value="0"></label>
+<label><span data-t="mn"></span><input id="q_mn" type="number" inputmode="decimal" value="10"></label></div>
 <div class="qrow" style="margin-top:12px">
-<label class="qchk"><input type="checkbox" id="q_r3" checked> Round size up to next 3 inch</label>
-<label class="qchk"><input type="checkbox" id="q_gs" checked> Add 18% GST</label></div>
-<p class="qhint">Rates shown are placeholders. Enter your own real rates.</p></div>
+<label class="qchk"><input type="checkbox" id="q_r3" checked> <span data-t="r3"></span></label>
+<label class="qchk"><input type="checkbox" id="q_gs" checked> <span data-t="gs"></span></label></div>
+<p class="qhint" data-t="ratehint"></p></div>
 
-<div class="qcard"><h3>Windows</h3><div id="q_items"></div>
-<div class="qrow"><button type="button" class="btn" id="q_add">+ Add window</button><button type="button" class="btn o" id="q_dup">Copy last</button></div></div>
+<div class="qcard"><h3 data-t="wins"></h3><div id="q_items"></div>
+<div class="qrow"><button type="button" class="btn" id="q_add" data-t="add"></button><button type="button" class="btn o" id="q_dup" data-t="dup"></button></div></div>
 
-<div class="qcard"><h3>Terms (one per line)</h3><textarea id="q_tm" rows="9"></textarea></div>
-<button type="button" class="btn" id="q_go">Show preview</button>
+<div class="qcard"><h3 data-t="terms"></h3><textarea id="q_tm" rows="9"></textarea></div>
+<div class="qrow"><button type="button" class="btn" id="q_pe">Preview · English</button><button type="button" class="btn" id="q_pg">પ્રિવ્યૂ · ગુજરાતી</button></div>
 </div>
 
 <div id="q_pv" style="display:none">
-<div class="qrow qno" style="margin-bottom:12px"><button type="button" class="btn" id="q_pr">Print / Save as PDF</button><button type="button" class="btn o" id="q_bk">Back to edit</button></div>
-<p class="qhint qno">In the print window choose “Save as PDF”. Scroll sideways to see the full sheet.</p>
-<div class="qwrap"><div class="paper" id="q_paper"></div></div></div>
-</template>
+<div class="qrow qno" style="margin-bottom:12px"><span data-t="pl"></span><button type="button" class="btn qs" id="q_le">English</button><button type="button" class="btn qs" id="q_lgu">ગુજરાતી</button></div>
+<div class="qrow qno" style="margin-bottom:12px"><button type="button" class="btn" id="q_pr" data-t="print"></button><button type="button" class="btn o" id="q_bk" data-t="back"></button></div>
+<p class="qhint qno" data-t="printhint"></p>
+<div class="qwrap"><div class="paper" id="q_paper"></div></div></div></template>
 <section id="contact"><div class="w two">
 <div><h2>Talk to us</h2>
 <p style="margin:22px 0 4px"><strong>OMKAR ALUMINIUM</strong></p>
@@ -588,63 +589,86 @@ $('#f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  {const a=document.createElement('a');a.href='https://wa.me/919427751630?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}};
 </script>
 <script>
+var qLangCur='en';
+var QT={
+en:{title:"Quotation maker",pl:"Quotation language",note:"For the Omkar team. Enter the customer and window sizes, check the preview, then print or save it as a PDF.",lang:"Language",edit:"Edit",preview:"Preview",logout:"Log out",cust:"Customer",cn:"Customer name",cl:"Site / location",qn:"Quotation no.",qd:"Date",comp:"Company details on the PDF",ca:"Address",cp:"WhatsApp / phone",cw:"Website",logohint:"The Omkar logo from this website is used automatically.",rates:"Rates and rules",nr:"Net rate ₹/sq ft",tr:"Transport ₹",mn:"Min sq ft per item",r3:"Round size up to next 3 inch",gs:"Add 18% GST",ratehint:"Rates shown are placeholders. Enter your own real rates.",wins:"Windows",room:"Room",type:"Type",w:"Width (inch)",h:"Height (inch)",rate:"Rate ₹/sq ft",grill:"Grill",net:"Net",remove:"Remove",add:"+ Add window",dup:"Copy last",terms:"Terms (one per line)",go:"Show preview",print:"Print / Save as PDF",back:"Back to edit",printhint:"In the print window choose “Save as PDF”. Scroll sideways to see the full sheet.",
+p_company:"Omkar Aluminium",p_wa:"WhatsApp",p_q:"Quotation",p_to:"To,",p_no:"No",p_date:"Date",p_sr:"Sr.",p_room:"Room",p_desc:"Description",p_w:"W",p_h:"H",p_sq:"Sq ft",p_rate:"Rate",p_amt:"Amount",p_tr:"Transportation",p_win:"Window amount",p_net:"Sliding Zig Zag Mosquito Net",p_tot:"Total",p_sub:"Sub total",p_gst:"GST 18%",p_grand:"Total amount",p_adv:"70% advance",p_tc:"Terms & conditions",p_cs:"Customer sign",p_for:"For Omkar Aluminium",sqft:"sq ft"},
+gu:{title:"ક્વોટેશન મેકર",pl:"ક્વોટેશન ભાષા",note:"ઓમકાર ટીમ માટે. ગ્રાહક અને વિન્ડોની સાઇઝ લખો, પ્રિવ્યૂ જુઓ, પછી પ્રિન્ટ કરો અથવા PDF તરીકે સેવ કરો.",lang:"ભાષા",edit:"એડિટ",preview:"પ્રિવ્યૂ",logout:"લૉગ આઉટ",cust:"ગ્રાહક",cn:"ગ્રાહકનું નામ",cl:"સાઇટ / સ્થળ",qn:"ક્વોટેશન નંબર",qd:"તારીખ",comp:"PDF પર કંપનીની વિગત",ca:"સરનામું",cp:"વોટ્સએપ / ફોન",cw:"વેબસાઇટ",logohint:"આ વેબસાઇટનો ઓમકાર લોગો આપોઆપ વપરાશે.",rates:"ભાવ અને નિયમો",nr:"જાળીનો ભાવ ₹/ચો.ફૂટ",tr:"ટ્રાન્સપોર્ટ ₹",mn:"દરેક આઇટમ દીઠ ઓછામાં ઓછા ચો.ફૂટ",r3:"સાઇઝ આગળના 3 ઇંચ સુધી ગણો",gs:"18% GST ઉમેરો",ratehint:"બતાવેલા ભાવ નમૂના માટે છે. તમારા સાચા ભાવ લખો.",wins:"વિન્ડો",room:"રૂમ",type:"પ્રકાર",w:"પહોળાઈ (ઇંચ)",h:"ઊંચાઈ (ઇંચ)",rate:"ભાવ ₹/ચો.ફૂટ",grill:"ગ્રીલ",net:"જાળી",remove:"કાઢી નાખો",add:"+ વિન્ડો ઉમેરો",dup:"છેલ્લી કૉપી કરો",terms:"શરતો (દરેક લાઇન અલગ)",go:"પ્રિવ્યૂ બતાવો",print:"પ્રિન્ટ / PDF સેવ કરો",back:"એડિટ પર પાછા",printhint:"પ્રિન્ટ વિન્ડોમાં “Save as PDF” પસંદ કરો. આખી શીટ જોવા બાજુમાં સ્ક્રોલ કરો.",
+p_company:"ઓમકાર એલ્યુમિનિયમ",p_wa:"વોટ્સએપ",p_q:"ક્વોટેશન",p_to:"પ્રતિ,",p_no:"નં.",p_date:"તારીખ",p_sr:"ક્રમ",p_room:"રૂમ",p_desc:"વિગત",p_w:"પહોળાઈ",p_h:"ઊંચાઈ",p_sq:"ચો.ફૂટ",p_rate:"ભાવ",p_amt:"રકમ",p_tr:"ટ્રાન્સપોર્ટ",p_win:"વિન્ડોની રકમ",p_net:"સ્લાઇડિંગ ઝિગ ઝેગ મચ્છર જાળી",p_tot:"કુલ",p_sub:"પેટા કુલ",p_gst:"GST 18%",p_grand:"કુલ રકમ",p_adv:"70% એડવાન્સ",p_tc:"નિયમો અને શરતો",p_cs:"ગ્રાહકની સહી",p_for:"ઓમકાર એલ્યુમિનિયમ વતી",sqft:"ચો.ફૂટ"}};
+var QTYPES=[
+{en:"1.5 × 0.75 Window",gu:"1.5 × 0.75 વિન્ડો"},
+{en:"19 × 60 Window",gu:"19 × 60 વિન્ડો"},
+{en:"Domal Window",gu:"ડોમલ વિન્ડો"},
+{en:"Domal 2 in 1 Window",gu:"ડોમલ 2 ઇન 1 વિન્ડો"},
+{en:"Z Window",gu:"ઝેડ વિન્ડો"},
+{en:"Z 2 in 1 Window",gu:"ઝેડ 2 ઇન 1 વિન્ડો"}];
+var QTERMS={
+en:["5mm clear glass.","EPDM rubber gasket.","Powder coating – colour as agreed.","Size considered up to next 3 inch; minimum area per window as per rule above.","GST extra as shown.","70% advance, 30% after completion.","Omkar Aluminium, Bhavnagar."],
+gu:["5mm ક્લિયર ગ્લાસ.","EPDM રબર ગાસ્કેટ.","પાવડર કોટિંગ – કલર નક્કી કર્યા મુજબ.","સાઇઝ આગળના 3 ઇંચ સુધી ગણાશે; દરેક વિન્ડોનો ઓછામાં ઓછો એરિયા ઉપરના નિયમ મુજબ.","GST અલગથી બતાવ્યા મુજબ.","70% એડવાન્સ, 30% કામ પૂરું થયા પછી.","ઓમકાર એલ્યુમિનિયમ, ભાવનગર."]};
 function qInit(){
 var Q=function(i){return document.getElementById('q_'+i)};
-var TYPES=["R40-Z Series Openable Glass Window","Domal 2 Track Sliding Glass Window","Casement Window","Sliding Window","Grill Window","Glass Door","Sheet Door","Slim Window","Z 2 in 1 Window","19 × 60 Window"];
-var items=[{room:"Hall",type:TYPES[1],w:54,h:45,rate:550,grill:false,net:true},{room:"Bedroom",type:TYPES[0],w:60,h:48,rate:775,grill:true,net:true}];
-Q('tm').value="5mm clear glass.\nEPDM rubber gasket.\nPowder coating – colour as agreed.\nSize considered up to next 3 inch; minimum area per window as per rule above.\nGST extra as shown.\n70% advance, 30% after completion.\nOmkar Aluminium, Bhavnagar.";
+var T=function(k){return QT[qLangCur][k]};
+var pdfLang=qLangCur;
+var TP=function(k){return QT[pdfLang][k]};
+var items=[{room:"Hall",type:2,w:54,h:45,rate:550,grill:false,net:true},{room:"Bedroom",type:4,w:60,h:48,rate:775,grill:true,net:true}];
+Q('tm').value=QTERMS[qLangCur].join("\n");
+Q('lang').value=qLangCur;
 Q('qd').value=new Date().toISOString().slice(0,10);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function f(n){return Math.round(n).toLocaleString("en-IN")}
 function sq(it){var w=+it.w||0,h=+it.h||0;if(Q('r3').checked){w=Math.ceil(w/3)*3;h=Math.ceil(h/3)*3}
-var s=Math.round(w*h/144*100)/100,m=+Q('mn').value||0;return Math.max(s,(m>0&&w&&h)?m:0)}
-function opts(sel){return TYPES.map(function(t){return '<option'+(t===sel?' selected':'')+'>'+esc(t)+'</option>'}).join("")}
+var s=w*h/144,m=+Q('mn').value||0;return Math.max(s,(m>0&&w&&h)?m:0)}
+function opts(sel){return QTYPES.map(function(t,i){return '<option value="'+i+'"'+(i===+sel?' selected':'')+'>'+esc(t[qLangCur])+'</option>'}).join("")}
 function draw(){Q('items').innerHTML=items.map(function(it,i){var s=sq(it);
-return '<div class="qitem"><div class="qih"><span>#'+(i+1)+'</span><button type="button" class="btn o qs" data-d="'+i+'">Remove</button></div><div class="qg">'+
-'<label>Room<input data-k="room" data-i="'+i+'" value="'+esc(it.room)+'"></label>'+
-'<label>Type<select data-k="type" data-i="'+i+'">'+opts(it.type)+'</select></label>'+
-'<label>Width (inch)<input type="number" inputmode="decimal" data-k="w" data-i="'+i+'" value="'+it.w+'"></label>'+
-'<label>Height (inch)<input type="number" inputmode="decimal" data-k="h" data-i="'+i+'" value="'+it.h+'"></label>'+
-'<label>Rate ₹/sq ft<input type="number" inputmode="decimal" data-k="rate" data-i="'+i+'" value="'+it.rate+'"></label>'+
-'<div class="qrow"><label class="qchk"><input type="checkbox" data-k="grill" data-i="'+i+'"'+(it.grill?' checked':'')+'> Grill</label><label class="qchk"><input type="checkbox" data-k="net" data-i="'+i+'"'+(it.net?' checked':'')+'> Net</label></div></div>'+
-'<div class="qcalc" id="q_c'+i+'">'+s.toFixed(2)+' sq ft → ₹'+f(s*(+it.rate||0))+'</div></div>'}).join("")}
+return '<div class="qitem"><div class="qih"><span>#'+(i+1)+'</span><button type="button" class="btn o qs" data-d="'+i+'">'+esc(T('remove'))+'</button></div><div class="qg">'+
+'<label><span>'+esc(T('room'))+'</span><input data-k="room" data-i="'+i+'" value="'+esc(it.room)+'"></label>'+
+'<label><span>'+esc(T('type'))+'</span><select data-k="type" data-i="'+i+'">'+opts(it.type)+'</select></label>'+
+'<label><span>'+esc(T('w'))+'</span><input type="number" inputmode="decimal" data-k="w" data-i="'+i+'" value="'+it.w+'"></label>'+
+'<label><span>'+esc(T('h'))+'</span><input type="number" inputmode="decimal" data-k="h" data-i="'+i+'" value="'+it.h+'"></label>'+
+'<label><span>'+esc(T('rate'))+'</span><input type="number" inputmode="decimal" data-k="rate" data-i="'+i+'" value="'+it.rate+'"></label>'+
+'<div class="qrow"><label class="qchk"><input type="checkbox" data-k="grill" data-i="'+i+'"'+(it.grill?' checked':'')+'> <span>'+esc(T('grill'))+'</span></label><label class="qchk"><input type="checkbox" data-k="net" data-i="'+i+'"'+(it.net?' checked':'')+'> <span>'+esc(T('net'))+'</span></label></div></div>'+
+'<div class="qcalc" id="q_c'+i+'">'+s.toFixed(2)+' '+esc(T('sqft'))+' → ₹'+f(s*(+it.rate||0))+'</div></div>'}).join("")}
 Q('items').addEventListener('input',function(e){var t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null)return;
-items[i][k]=t.type==='checkbox'?t.checked:t.value;var it=items[i],s=sq(it);Q('c'+i).textContent=s.toFixed(2)+' sq ft → ₹'+f(s*(+it.rate||0))});
+items[i][k]=t.type==='checkbox'?t.checked:(k==='type'?+t.value:t.value);var it=items[i],s=sq(it);Q('c'+i).textContent=s.toFixed(2)+' '+T('sqft')+' → ₹'+f(s*(+it.rate||0))});
 Q('items').addEventListener('click',function(e){var d=e.target.dataset.d;if(d==null)return;items.splice(+d,1);draw()});
-Q('add').onclick=function(){items.push({room:"",type:TYPES[1],w:48,h:45,rate:550,grill:false,net:true});draw()};
+Q('add').onclick=function(){items.push({room:"",type:2,w:48,h:45,rate:550,grill:false,net:true});draw()};
 Q('dup').onclick=function(){if(items.length){items.push(JSON.parse(JSON.stringify(items[items.length-1])));draw()}};
 function dt(v){var p=v.split("-");return p.length===3?p[2]+"-"+p[1]+"-"+p[0]:v}
 function build(){var rows="",win=0,netSq=0,nr=+Q('nr').value||0;
 items.forEach(function(it,i){var s=sq(it),a=Math.round(s*(+it.rate||0));win+=a;if(it.net)netSq+=s;
-rows+='<tr><td>'+(i+1)+'</td><td>'+esc(it.room)+'</td><td class="l">'+esc(it.type)+(it.grill?' + Grill':'')+'</td><td>'+esc(it.w)+'</td><td>'+esc(it.h)+'</td><td>'+s.toFixed(2)+'</td><td>'+f(+it.rate||0)+'</td><td>'+f(a)+'</td></tr>'});
-var tr=+Q('tr').value||0,winTot=win+tr;netSq=Math.round(netSq*100)/100;
-var netAmt=Math.round(netSq*nr),sub=winTot+netAmt,gst=Q('gs').checked?Math.round(sub*0.18):0,grand=sub+gst,netRows="";
-items.forEach(function(it,i){if(it.net)netRows+='<tr><td>'+(i+1)+'</td><td class="l" colspan="4">Sliding Zig Zag Mosquito Net – '+esc(it.room)+'</td><td>'+sq(it).toFixed(2)+'</td><td></td><td></td></tr>'});
+rows+='<tr><td>'+(i+1)+'</td><td>'+esc(it.room)+'</td><td class="l">'+esc(QTYPES[it.type][pdfLang])+(it.grill?' + '+esc(TP('grill')):'')+'</td><td>'+esc(it.w)+'</td><td>'+esc(it.h)+'</td><td>'+s.toFixed(2)+'</td><td>'+f(+it.rate||0)+'</td><td>'+f(a)+'</td></tr>'});
+var tr=+Q('tr').value||0,winTot=win+tr;var netAmt=Math.round(netSq*nr),sub=winTot+netAmt,gst=Q('gs').checked?Math.round(sub*0.18):0,grand=sub+gst,netRows="";
+items.forEach(function(it,i){if(it.net)netRows+='<tr><td>'+(i+1)+'</td><td class="l" colspan="4">'+esc(TP('p_net'))+' – '+esc(it.room)+'</td><td>'+sq(it).toFixed(2)+'</td><td></td><td></td></tr>'});
 var lg=(window.LOGO&&window.LOGO.src)?'<img src="'+window.LOGO.src+'" alt="Omkar Aluminium">':'<b style="font:700 22px Georgia,serif;letter-spacing:5px">OMKAR ALUMINIUM</b>';
-var terms=Q('tm').value.split("\n").filter(Boolean).map(function(l){return'<li>'+esc(l)+'</li>'}).join("");
-var h='<div class="ph"><div><b>Omkar Aluminium</b><br>'+esc(Q('ca').value)+'<br>WhatsApp: '+esc(Q('cp').value)+'<br>'+esc(Q('cw').value)+'</div>'+lg+'</div>'+
-'<h3>Quotation</h3><table><tr><td class="l" colspan="5"><b>To,</b> '+esc(Q('cn').value)+'<br>'+esc(Q('cl').value)+'</td><td class="l" colspan="3">No: '+esc(Q('qn').value)+'<br>Date: '+dt(Q('qd').value)+'</td></tr>'+
-'<tr class="sec"><th>Sr.</th><th>Room</th><th>Description</th><th>W</th><th>H</th><th>Sq ft</th><th>Rate</th><th>Amount</th></tr>'+rows+
-(tr?'<tr><td colspan="7" class="r">Transportation</td><td>'+f(tr)+'</td></tr>':'')+
-'<tr><td colspan="7" class="r">Window amount</td><td><b>'+f(winTot)+'</b></td></tr>';
-if(netRows)h+='<tr class="sec"><td colspan="8">Sliding Zig Zag Mosquito Net</td></tr>'+netRows+'<tr><td colspan="5" class="r">Total</td><td><b>'+netSq.toFixed(2)+'</b></td><td>'+f(nr)+'</td><td><b>'+f(netAmt)+'</b></td></tr>';
-h+='<tr><td colspan="7" class="r">Sub total</td><td>'+f(sub)+'</td></tr>';
-if(gst)h+='<tr><td colspan="7" class="r">GST 18%</td><td>'+f(gst)+'</td></tr>';
-h+='<tr class="sec"><td colspan="7" class="r">Total amount</td><td>'+f(grand)+'</td></tr><tr><td colspan="7" class="r">70% advance</td><td>'+f(grand*0.7)+'</td></tr></table>'+
-'<p style="margin:12px 0 2px"><b>Terms &amp; conditions</b></p><ul>'+terms+'</ul><div class="sig"><span>Customer sign</span><span>For Omkar Aluminium</span></div>';
-Q('paper').innerHTML=h}
+var raw=Q('tm').value;if(raw===QTERMS.en.join("\n")||raw===QTERMS.gu.join("\n"))raw=QTERMS[pdfLang].join("\n");
+var terms=raw.split("\n").filter(Boolean).map(function(l){return'<li>'+esc(l)+'</li>'}).join("");
+var h='<div class="ph"><div><b>'+esc(TP('p_company'))+'</b><br>'+esc(Q('ca').value)+'<br>'+esc(TP('p_wa'))+': '+esc(Q('cp').value)+'<br>'+esc(Q('cw').value)+'</div>'+lg+'</div>'+
+'<h3>'+esc(TP('p_q'))+'</h3><table><tr><td class="l" colspan="5"><b>'+esc(TP('p_to'))+'</b> '+esc(Q('cn').value)+'<br>'+esc(Q('cl').value)+'</td><td class="l" colspan="3">'+esc(TP('p_no'))+': '+esc(Q('qn').value)+'<br>'+esc(TP('p_date'))+': '+dt(Q('qd').value)+'</td></tr>'+
+'<tr class="sec"><th>'+esc(TP('p_sr'))+'</th><th>'+esc(TP('p_room'))+'</th><th>'+esc(TP('p_desc'))+'</th><th>'+esc(TP('p_w'))+'</th><th>'+esc(TP('p_h'))+'</th><th>'+esc(TP('p_sq'))+'</th><th>'+esc(TP('p_rate'))+'</th><th>'+esc(TP('p_amt'))+'</th></tr>'+rows+
+(tr?'<tr><td colspan="7" class="r">'+esc(TP('p_tr'))+'</td><td>'+f(tr)+'</td></tr>':'')+
+'<tr><td colspan="7" class="r">'+esc(TP('p_win'))+'</td><td><b>'+f(winTot)+'</b></td></tr>';
+if(netRows)h+='<tr class="sec"><td colspan="8">'+esc(TP('p_net'))+'</td></tr>'+netRows+'<tr><td colspan="5" class="r">'+esc(TP('p_tot'))+'</td><td><b>'+netSq.toFixed(2)+'</b></td><td>'+f(nr)+'</td><td><b>'+f(netAmt)+'</b></td></tr>';
+h+='<tr><td colspan="7" class="r">'+esc(TP('p_sub'))+'</td><td>'+f(sub)+'</td></tr>';
+if(gst)h+='<tr><td colspan="7" class="r">'+esc(TP('p_gst'))+'</td><td>'+f(gst)+'</td></tr>';
+h+='<tr class="sec"><td colspan="7" class="r">'+esc(TP('p_grand'))+'</td><td>'+f(grand)+'</td></tr><tr><td colspan="7" class="r">'+esc(TP('p_adv'))+'</td><td>'+f(grand*0.7)+'</td></tr></table>'+
+'<p style="margin:12px 0 2px"><b>'+esc(TP('p_tc'))+'</b></p><ul>'+terms+'</ul><div class="sig"><span>'+esc(TP('p_cs'))+'</span><span>'+esc(TP('p_for'))+'</span></div>';
+Q('paper').innerHTML=h;Q('le').className='btn qs'+(pdfLang==='en'?'':' o');Q('lgu').className='btn qs'+(pdfLang==='gu'?'':' o')}
+function applyLang(){var els=document.querySelectorAll('#q_app [data-t]');for(var i=0;i<els.length;i++)els[i].textContent=T(els[i].dataset.t);draw();if(Q('pv').style.display!=='none')build()}
 function show(p){if(p)build();Q('ed').style.display=p?'none':'block';Q('pv').style.display=p?'block':'none';
 Q('t1').className='btn'+(p?' o':'');Q('t2').className='btn'+(p?'':' o');
 var s=document.getElementById('quotation');if(s)s.scrollIntoView({block:'start'})}
-Q('t1').onclick=Q('bk').onclick=function(){show(false)};Q('t2').onclick=Q('go').onclick=function(){show(true)};
+Q('lang').onchange=function(){var old=qLangCur;qLangCur=Q('lang').value;pdfLang=qLangCur;
+ if(Q('tm').value===QTERMS[old].join("\n"))Q('tm').value=QTERMS[qLangCur].join("\n");applyLang()};
+Q('t1').onclick=Q('bk').onclick=function(){show(false)};Q('t2').onclick=function(){show(true)};
+Q('pe').onclick=Q('le').onclick=function(){pdfLang='en';show(true)};Q('pg').onclick=Q('lgu').onclick=function(){pdfLang='gu';show(true)};
 Q('pr').onclick=function(){document.body.classList.add('pq');window.print()};
 window.addEventListener('afterprint',function(){document.body.classList.remove('pq')});
-draw();
+applyLang();
 }
 </script>
 <script>
 (function(){
-var SALT="omkar-quote-2026",USERS={meet:"e83d787444f8e225c218172b1d225359262591871970cdf6e383330bc85b4443",hardik:"1ac9108bd93a75043775c4b6d1959a58b0fb91ce605ea93fd94b56ead302fcba"};
+var SALT="omkar-quote-2026",USERS={meet:"636b02f18bea986eb8bbd6ab517c46ee7b86250f366a9915a7e19bde447b219f",hardik:"bfccb15579d16f204bc1e2a3df37cf39187b4af36bcae70f27e80f22eb9ffa28"};
 var sec=document.getElementById('quotation'),lg=document.getElementById('q_login'),app=document.getElementById('q_app'),msg=document.getElementById('q_lm');
 var fails=0,lockUntil=0;
 function hex(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
