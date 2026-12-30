@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omkaraluminiumcom.vercel.app/sitemap.xml
